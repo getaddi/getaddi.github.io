@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عدّي — بينك وبين شغلك في السعودية امتحان واحد</title>
+<title>عدّي: بينك وبين شغلك في السعودية امتحان واحد</title>
 <meta name="description" content="بنك أسئلة SCFHS بالإنجليزي بشرح يفهّمك + خطة مذاكرة يوم بيوم على تاريخ امتحانك. جرّب ٥ أسئلة كاملة مجاناً.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,7 @@
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--ink);font-family:"Alexandria",-apple-system,Tahoma,sans-serif;line-height:1.8;overflow-x:hidden;}
 .en{font-family:"Inter",-apple-system,sans-serif;direction:ltr;text-align:left;}
+.num{unicode-bidi:isolate;direction:ltr;}
 .wrap{max-width:680px;margin:0 auto;padding:0 22px;}
 
 /* aura */
@@ -51,7 +52,7 @@ h1 .hl{color:var(--em);}
 .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);}
 .trust{font-size:12.5px;color:var(--dim);text-align:center;margin-top:14px;}
 
-/* proof strip — checkable claims instead of a vague authority line */
+/* proof strip, checkable claims instead of a vague authority line */
 .proof{margin-top:20px;display:flex;flex-direction:column;gap:10px;}
 .proof div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--dim);font-weight:300;line-height:1.65;}
 .proof .pk{color:var(--em);flex-shrink:0;font-weight:800;}
@@ -82,7 +83,7 @@ h1 .hl{color:var(--em);}
 .stakes{margin:56px 0;}
 .stkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px;}
 .stk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;text-align:center;}
-.stk .n{font-size:34px;font-weight:800;color:var(--ink);}
+.stk .n{font-size:34px;font-weight:800;color:var(--ink);unicode-bidi:isolate;direction:ltr;}
 .stk .n em{font-style:normal;color:var(--em);}
 .stk .l{font-size:13px;color:var(--dim);margin-top:2px;font-weight:300;}
 .stknote{margin-top:16px;font-size:14.5px;color:var(--dim2);background:rgba(245,184,79,.05);border:1px solid rgba(245,184,79,.2);border-radius:14px;padding:14px 18px;font-weight:300;}
@@ -120,6 +121,7 @@ section{margin:72px 0;}
 .arbtn{margin-top:12px;background:none;border:1px dashed rgba(245,184,79,.5);color:var(--amber);font-family:inherit;font-size:13px;border-radius:99px;padding:7px 16px;cursor:pointer;}
 .ar-x{display:none;margin-top:12px;font-size:14px;color:var(--dim2);border-right:3px solid var(--amber);padding-right:12px;font-weight:300;}
 .ar-x.show{display:block;}
+.ar-x b{color:var(--em);font-weight:600;}
 .qmeta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:14px;}
 .qidx{font-family:"Inter",sans-serif;}
 
@@ -191,17 +193,17 @@ footer b{color:var(--dim);}
 
 <!-- HERO -->
 <div class="hero">
-  <div class="kicker">لامتحان الهيئة السعودية للتخصصات الصحية — SCFHS</div>
+  <div class="kicker">لامتحان الهيئة السعودية للتخصصات الصحية · SCFHS</div>
   <h1>بينك وبين شغلك في السعودية…<br><span class="hl">امتحان واحد.</span></h1>
-  <p class="sub">امتحان بالإنجليزي، ٢٠٠ سؤال في ٤ ساعات. اللي بيعدّيه من أول مرة مش أشطر منك — <b>هو بس ذاكر بنظام.</b> عدّي بيديك النظام ده: بنك أسئلة بشرح يفهّمك فعلاً، وخطة يوم بيوم محسوبة على تاريخ امتحانك.</p>
+  <p class="sub">امتحان بالإنجليزي، ٢٠٠ سؤال في ٤ ساعات. اللي بيعدّيه من أول مرة مش أشطر منك، <b>هو بس ذاكر بنظام.</b> عدّي بيديك النظام ده: بنك أسئلة بشرح يفهّمك فعلاً، وخطة يوم بيوم محسوبة على تاريخ امتحانك.</p>
   <div class="ctarow">
     <button class="btn btn-em" onclick="goDemo()">جرّب أسئلة حقيقية من البنك</button>
     <button class="btn btn-ghost" onclick="goPrice('hero')">التفاصيل والسعر</button>
   </div>
   <div class="proof">
-    <div><span class="pk">✓</span><span>الأسئلة <b>مكتوبة على إيد طبيب مصري ممارس</b> — مش مترجمة ولا منقولة من بنك أجنبي</span></div>
+    <div><span class="pk">✓</span><span>الأسئلة <b>مكتوبة على إيد طبيب مصري ممارس</b>، مش مترجمة ولا منقولة من بنك أجنبي</span></div>
     <div><span class="pk">✓</span><span>كل سؤال <b>متسند لجايدلاين منشور</b>، والبنك موزون على البلوبرنت الرسمي للامتحان</span></div>
-    <div><span class="pk">✓</span><span>مش لازم تصدّقنا — <b>جرّب ٥ أسئلة كاملة بشرحها مجاناً</b> تحت، وقيّم بنفسك</span></div>
+    <div><span class="pk">✓</span><span>مش لازم تصدّقنا، <b>جرّب ٥ أسئلة كاملة بشرحها مجاناً</b> تحت، وقيّم بنفسك</span></div>
   </div>
 </div>
 
@@ -213,11 +215,11 @@ footer b{color:var(--dim);}
   </div>
   <div class="stkgrid">
     <div class="stk"><div class="n">٢٠٠</div><div class="l">سؤال MCQ بالإنجليزي</div></div>
-    <div class="stk"><div class="n">٤</div><div class="l">ساعات — قسمين ١٠٠ سؤال</div></div>
+    <div class="stk"><div class="n">٤</div><div class="l">ساعات، قسمين ١٠٠ سؤال</div></div>
     <div class="stk"><div class="n"><em>٥٦٠</em><span style="font-size:16px;color:var(--dim)">/٨٠٠</span></div><div class="l">درجة النجاح (مقياس رسمي)</div></div>
     <div class="stk"><div class="n">$٢٢٠<span style="font-size:16px;color:var(--dim)">+</span></div><div class="l">رسوم كل محاولة (تقريباً)</div></div>
   </div>
-  <div class="stknote">النتيجة بتاخد <b>٢–٦ أسابيع</b> علشان تظهر، وكل إعادة = <b>١١,٠٠٠+ جنيه رسوم</b> + شهور تأجيل للتعاقد والراتب اللي مستنيك. الدخول جاهز من أول مرة مش رفاهية. <span style="color:var(--dim);font-size:12.5px;">(المصدر: دليل المتقدمين الرسمي للـ SMLE — هيئة التخصصات الصحية)</span></div>
+  <div class="stknote">النتيجة بتاخد <b><span class="num">٢-٦</span> أسابيع</b> علشان تظهر، وكل إعادة = <b><span class="num">١١,٠٠٠+</span> جنيه رسوم</b> + شهور تأجيل للتعاقد والراتب اللي مستنيك. الدخول جاهز من أول مرة مش رفاهية. <span style="color:var(--dim);font-size:12.5px;">(المصدر: دليل المتقدمين الرسمي للـ SMLE، هيئة التخصصات الصحية)</span></div>
 </section>
 
 <!-- PAIN -->
@@ -227,20 +229,20 @@ footer b{color:var(--dim);}
     <h2>ليه ناس كتير شاطرة بترسب فيه؟</h2>
   </div>
   <div class="pain"><div class="ic">📄</div><div><h3>مذاكرة من PDFات مبعترة</h3><p>ملفات متنقلة على الجروبات، محدش عارف إيه المحدّث وإيه اللي اتغير في الجايدلاينز من ساعتها.</p></div></div>
-  <div class="pain"><div class="ic">🔒</div><div><h3>بنوك أجنبية بالدولار… وسؤال من غير شرح</h3><p>بتدفع $50–150 وتعرف إن الإجابة "B" — من غير ما تعرف ليه. وده اللي بيفرق في قاعة الامتحان لما السؤال يتلف عليك.</p></div></div>
-  <div class="pain"><div class="ic">🧭</div><div><h3>ولا خطة</h3><p>"أذاكر إيه النهارده؟ أراجع إمتى اللي غلطت فيه؟" — وانت أصلاً شغال وبتذاكر في اللي فاضل من اليوم.</p></div></div>
+  <div class="pain"><div class="ic">🔒</div><div><h3>بنوك أجنبية بالدولار… وسؤال من غير شرح</h3><p>بتدفع <span class="num">$50-150</span> وتعرف إن الإجابة "B"، من غير ما تعرف ليه. وده اللي بيفرق في قاعة الامتحان لما السؤال يتلف عليك.</p></div></div>
+  <div class="pain"><div class="ic">🧭</div><div><h3>ولا خطة</h3><p>"أذاكر إيه النهارده؟ أراجع إمتى اللي غلطت فيه؟"، وانت أصلاً شغال وبتذاكر في اللي فاضل من اليوم.</p></div></div>
 </section>
 
 <!-- PRODUCT 1: BANK -->
 <section class="rv">
   <div class="shead">
-    <div class="tag">١ — البنك</div>
+    <div class="tag">١ · البنك</div>
     <h2>أسئلة زي الامتحان بالظبط.<br>وشرح يخليك <span style="color:var(--em)">فاهم مش حافظ.</span></h2>
-    <p>الأسئلة والشرح بالإنجليزي — زي ما هتقابلها في القاعة. ولو حابب تتأكد إنك مستوعب، في زرار «اشرحهالي بالعربي» تحت كل سؤال.</p>
-    <p style="margin-top:12px;font-size:13px;color:var(--dim);">البنك موزون على البلوبرنت الرسمي للامتحان: <span style="color:var(--dim2)">Medicine 30% · ObGyn 25% · Pediatrics 25% · Surgery 20%</span></p>
+    <p>الأسئلة والشرح بالإنجليزي، زي ما هتقابلها في القاعة. ولو حابب تتأكد إنك مستوعب، في زرار «اشرحهالي بالعربي» تحت كل سؤال.</p>
+    <p style="margin-top:12px;font-size:13px;color:var(--dim);">البنك موزون على البلوبرنت الرسمي للامتحان: <span class="num" style="color:var(--dim2)">Medicine 30% · ObGyn 25% · Pediatrics 25% · Surgery 20%</span></p>
   </div>
   <div class="mock">
-    <div class="mhead"><span class="dot">● عدّي — Question Bank</span><span class="en qidx">Obstetrics &amp; Gynecology</span></div>
+    <div class="mhead"><span class="dot">● عدّي · Question Bank</span><span class="en qidx">Obstetrics &amp; Gynecology</span></div>
     <div class="en qstem">A 27-year-old woman delivers vaginally at term. Twenty minutes later she has heavy vaginal bleeding, estimated at 900 mL. The uterus feels soft and boggy on palpation. The placenta was delivered complete. What is the most appropriate initial step?</div>
     <div class="en" style="margin-top:10px;">
       <div class="qopt correct"><span class="k">A</span> Uterine massage and IV oxytocin</div>
@@ -249,9 +251,9 @@ footer b{color:var(--dim);}
       <div class="qopt"><span class="k">D</span> Transfuse 2 units of packed red cells and observe</div>
     </div>
     <div class="exp" style="display:block;">
-      <div class="en en-x"><b>1. Find the cause, not just the bleed.</b> &gt;500 mL after a vaginal delivery = primary postpartum haemorrhage. Run the 4 Ts: a <b>soft, boggy uterus</b> means it isn't contracting → <b>uterine atony</b>, the cause in ~70–80% of cases. "Placenta delivered complete" is the stem deliberately ruling out retained tissue.<br><b>2. Treat that cause first.</b> Atony is reversed by making the uterus contract — <b>uterine massage + IV oxytocin</b>, running alongside resuscitation → <b>answer A</b>. <b>B</b> is the last resort after medical and conservative surgical steps fail. <b>C</b> treats a retained placenta you were just told isn't there. <b>D</b> supports the patient while she keeps bleeding — you never observe an active PPH.</div>
+      <div class="en en-x"><b>1. Find the cause, not just the bleed.</b> &gt;500 mL after a vaginal delivery = primary postpartum haemorrhage. Run the 4 Ts: a <b>soft, boggy uterus</b> means it isn't contracting → <b>uterine atony</b>, the cause in ~70-80% of cases. "Placenta delivered complete" is the stem deliberately ruling out retained tissue.<br><b>2. Treat that cause first.</b> Atony is reversed by making the uterus contract, <b>uterine massage + IV oxytocin</b>, running alongside resuscitation → <b>answer A</b>. <b>B</b> is the last resort after medical and conservative surgical steps fail. <b>C</b> treats a retained placenta you were just told isn't there. <b>D</b> supports the patient while she keeps bleeding, you never observe an active PPH.</div>
       <button class="arbtn" onclick="toggleAr(this)">اشرحهالي بالعربي</button>
-      <div class="ar-x">١) دوّر على السبب مش على النزيف بس: أكتر من ٥٠٠ مل بعد ولادة طبيعية = نزيف ما بعد الولادة الأولي. امشي على الـ 4 Ts: رحم رخو ومترهل يعني مش بينقبض ← ارتخاء الرحم (atony)، وده سبب ٧٠–٨٠٪ من الحالات. وجملة «المشيمة نزلت كاملة» دي السؤال بيقفّل بيها احتمال بقايا المشيمة بنفسه.<br>٢) عالج السبب ده الأول: الارتخاء بيتظبط لما تخلي الرحم ينقبض ← تدليك الرحم + أوكسيتوسين وريدي، وفي نفس الوقت بتعوّض المريضة ← الإجابة A. B ده آخر حل بعد ما العلاج الدوائي والجراحي المحافظ يفشل. C بتعالج بقايا مشيمة السؤال قاللك إنها مش موجودة. D بتسند المريضة وهي بتنزف — عمرك ما «بتراقب» نزيف نشط.</div>
+      <div class="ar-x"><b>١) دوّر على السبب، مش على النزيف بس:</b> أكتر من ٥٠٠ مل بعد ولادة طبيعية = نزيف ما بعد الولادة الأولي. امشي على الـ 4 Ts: <b>رحم رخو ومترهل</b> يعني مش بينقبض ← <b>ارتخاء الرحم (atony)</b>، وده سبب ٧٠-٨٠٪ من الحالات. وجملة «المشيمة نزلت كاملة» دي السؤال بيقفّل بيها احتمال بقايا المشيمة بنفسه.<br><b>٢) عالج السبب ده الأول:</b> الارتخاء بيتظبط لما تخلي الرحم ينقبض ← <b>تدليك الرحم + أوكسيتوسين وريدي</b>، وفي نفس الوقت بتعوّض المريضة ← <b>الإجابة A</b>. <b>B</b> ده آخر حل بعد ما العلاج الدوائي والجراحي المحافظ يفشل. <b>C</b> بتعالج بقايا مشيمة السؤال قاللك إنها مش موجودة. <b>D</b> بتسند المريضة وهي بتنزف، عمرك ما «بتراقب» نزيف نشط.</div>
     </div>
   </div>
 </section>
@@ -259,15 +261,15 @@ footer b{color:var(--dim);}
 <!-- PRODUCT 2: ROADMAP -->
 <section class="rv">
   <div class="shead">
-    <div class="tag">٢ — الخطة</div>
+    <div class="tag">٢ · الخطة</div>
     <h2>بتدخل تاريخ امتحانك…<br>وكل يوم عارف انت هتعمل إيه.</h2>
     <p>الخطة بتتوزّع أوتوماتيك على الوقت المتاح: مواضيع جديدة، مراجعة متباعدة للي غلطت فيه بالذات، وأسبوع أخير كله امتحانات تجريبية بنمط البرومترك.</p>
   </div>
   <div class="mock road">
-    <div class="rday"><span class="d">السبت ١٢/٥</span><span class="t en">Cardiology — 40 Qs</span><span class="b b-new">جديد</span></div>
-    <div class="rday today"><span class="d">النهارده</span><span class="t en">Endocrine — 35 Qs + weak areas review</span><span class="b b-rev">مراجعة ذكية</span></div>
-    <div class="rday"><span class="d">الاتنين ١٢/٧</span><span class="t en">Pediatrics — 40 Qs</span><span class="b b-new">جديد</span></div>
-    <div class="rday"><span class="d">قبل الامتحان</span><span class="t en">Full mock — 200 Qs / 4 hrs</span><span class="b b-mock">Mock</span></div>
+    <div class="rday"><span class="d">السبت <span class="num">١٢/٥</span></span><span class="t en">Cardiology · 40 Qs</span><span class="b b-new">جديد</span></div>
+    <div class="rday today"><span class="d">النهارده</span><span class="t en">Endocrine · 35 Qs + weak areas review</span><span class="b b-rev">مراجعة ذكية</span></div>
+    <div class="rday"><span class="d">الاتنين <span class="num">١٢/٧</span></span><span class="t en">Pediatrics · 40 Qs</span><span class="b b-new">جديد</span></div>
+    <div class="rday"><span class="d">قبل الامتحان</span><span class="t en">Full mock · 200 Qs / 4 hrs</span><span class="b b-mock">Mock</span></div>
   </div>
 </section>
 
@@ -276,12 +278,12 @@ footer b{color:var(--dim);}
   <div class="shead">
     <div class="tag">جرّب بنفسك</div>
     <h2>٥ أسئلة حقيقية من البنك.</h2>
-    <p>بنمط الامتحان: إنجليزي، اختيار واحد صح. جاوب وشوف الشرح — وجرّب زرار «اشرحهالي بالعربي».</p>
+    <p>بنمط الامتحان: إنجليزي، اختيار واحد صح. جاوب وشوف الشرح، وجرّب زرار «اشرحهالي بالعربي».</p>
   </div>
   <div id="qs"></div>
   <div class="postcta">
     <div class="pq">شفت الفرق بين إنك تعرف إن الإجابة "A"… وبين إنك تعرف <span>ليه</span>؟</div>
-    <button class="btn btn-em" style="width:100%;" onclick="payClick('demo')">احجز مكانك بخصم ٢٥٪ — ٦٧٥ بدل ٩٠٠</button>
+    <button class="btn btn-em" style="width:100%;" onclick="payClick('demo')">احجز مكانك بخصم ٢٥٪، ٦٧٥ بدل ٩٠٠</button>
   </div>
 </section>
 
@@ -294,29 +296,29 @@ footer b{color:var(--dim);}
   <div class="price">
     <div class="cmp">البنوك الأجنبية: <b>من ٢,٤٠٠ لـ ٨,٠٠٠ جنيه</b> ومن غير خطة ولا شرح بالمصري</div>
     <div class="big">٩٠٠ <small>جنيه</small></div>
-    <div class="once">مرة واحدة — وصول كامل لحد تاريخ امتحانك</div>
+    <div class="once">مرة واحدة، وصول كامل لحد تاريخ امتحانك</div>
     <ul>
       <li>بنك أسئلة <b>SCFHS للممارس العام</b> بالإنجليزي، بشرح وافي لكل إجابة</li>
       <li>زرار <b>«اشرحهالي بالعربي»</b> تحت كل سؤال</li>
       <li><b>خطة يوم بيوم</b> محسوبة على تاريخ امتحانك + مراجعة متباعدة لأخطائك</li>
       <li>امتحانات تجريبية كاملة <b>٢٠٠ سؤال / ٤ ساعات</b> بنمط الامتحان الرسمي</li>
-      <li>تحديث مستمر — كل سؤال <b>متسند لجايدلاين منشور</b> ومتراجع لما الجايدلاين يتغيّر</li>
+      <li>تحديث مستمر، كل سؤال <b>متسند لجايدلاين منشور</b> ومتراجع لما الجايدلاين يتغيّر</li>
     </ul>
-    <button class="btn btn-em" style="width:100%;" onclick="payClick('price')">اشترك دلوقتي — ٩٠٠ جنيه</button>
+    <button class="btn btn-em" style="width:100%;" onclick="payClick('price')">اشترك دلوقتي، ٩٠٠ جنيه</button>
   </div>
 
   <div class="checkout" id="checkout">
     <h3>⏳ التسجيل هيفتح قريب جداً</h3>
-    <p>بنكمّل المراجعة الطبية الأخيرة لبنك الأسئلة قبل ما نستلم فلوس من حد. سيب رقم واتسابك — هنبعتلك أول ما نفتح، والخصم يتحجز باسمك.</p>
+    <p>بنكمّل المراجعة الطبية الأخيرة لبنك الأسئلة قبل ما نستلم فلوس من حد. سيب رقم واتسابك، هنبعتلك أول ما نفتح، والخصم يتحجز باسمك.</p>
     <div class="dealbadge"><s>٩٠٠</s><b>٦٧٥ <small>جنيه</small></b><span>خصم ٢٥٪ محجوز باسمك</span></div>
     <form id="lead" onsubmit="return submitLead(event)">
       <input type="text" name="name" placeholder="اسمك" required>
       <input type="tel" name="whatsapp" inputmode="tel" placeholder="رقم الواتساب (مثلاً ٠١٠xxxxxxxx)" required>
-      <input type="email" name="email" placeholder="إيميلك (اختياري — احتياطي لو الواتس وقع)">
+      <input type="email" name="email" placeholder="إيميلك (اختياري، احتياطي لو الواتس وقع)">
       <select name="exam" required onchange="examChanged(this)">
         <option value="" disabled selected>انت بتحضّر لأنهي امتحان؟</option>
-        <option value="SMLE">SMLE — ممارس عام (السعودية)</option>
-        <option value="SLE">SLE — امتحان تخصص (السعودية)</option>
+        <option value="SMLE">SMLE · ممارس عام (السعودية)</option>
+        <option value="SLE">SLE · امتحان تخصص (السعودية)</option>
         <option value="DHA">DHA (دبي)</option>
         <option value="unsure">لسه مش متأكد أنهي امتحان</option>
       </select>
@@ -330,7 +332,7 @@ footer b{color:var(--dim);}
         <option value=">6m">أكتر من ٦ شهور</option>
         <option value="not-booked">لسه محجزتش الامتحان</option>
       </select>
-      <textarea name="details" id="details" rows="3" placeholder="احكيلنا وضعك في سطرين — خريج إمتى، ناوي تسافر فين، وناوي تمتحن إمتى لو حددت" style="display:none;width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:15px;font-family:inherit;resize:none;"></textarea>
+      <textarea name="details" id="details" rows="3" placeholder="احكيلنا وضعك في سطرين، خريج إمتى، ناوي تسافر فين، وناوي تمتحن إمتى لو حددت" style="display:none;width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:15px;font-family:inherit;resize:none;"></textarea>
       <div class="ferr" id="ferr"></div>
       <button class="btn btn-em" style="width:100%;" type="submit">احجزلي الخصم ✓</button>
     </form>
@@ -339,20 +341,20 @@ footer b{color:var(--dim);}
   <div class="done" id="done">
     <div class="big">✅</div>
     <h3>تمام! الخصم اتحجز باسمك.</h3>
-    <p>هنبعتلك على الواتساب أول ما التسجيل يفتح. ذاكر براحة — احنا وراك.</p>
+    <p>هنبعتلك على الواتساب أول ما التسجيل يفتح. ذاكر براحة، احنا وراك.</p>
   </div>
 </section>
 
 <!-- FAQ -->
 <section class="rv faq">
   <div class="shead"><div class="tag">أسئلة بتيجي كتير</div><h2>قبل ما تسأل…</h2></div>
-  <details><summary>الأسئلة بالعربي ولا بالإنجليزي؟</summary><div class="a">بالإنجليزي — زي الامتحان الحقيقي بالظبط، والشرح الأساسي بالإنجليزي كمان، علشان تتعوّد على المصطلحات اللي هتشوفها في القاعة. وتحت كل سؤال في زرار «اشرحهالي بالعربي» يوريك نفس الشرح بالعربي، لو حابب تتأكد إنك فاهم المفهوم مش حافظه.</div></details>
+  <details><summary>الأسئلة بالعربي ولا بالإنجليزي؟</summary><div class="a">بالإنجليزي، زي الامتحان الحقيقي بالظبط، والشرح الأساسي بالإنجليزي كمان، علشان تتعوّد على المصطلحات اللي هتشوفها في القاعة. وتحت كل سؤال في زرار «اشرحهالي بالعربي» يوريك نفس الشرح بالعربي، لو حابب تتأكد إنك فاهم المفهوم مش حافظه.</div></details>
   <details><summary>الخطة بتتعمل إزاي؟</summary><div class="a">بتدخل تاريخ امتحانك ووقتك المتاح في اليوم، والنظام بيوزّع البنك على الأيام: مواضيع جديدة + مراجعات متباعدة تلقائية للأسئلة اللي بتغلط فيها + أسبوع أخير للامتحانات التجريبية. الخطة بتتظبط لوحدها لو يوم فاتك.</div></details>
-  <details><summary>لو امتحاني قرّب جداً؟</summary><div class="a">الخطة بتتحسب على الوقت الفعلي المتاح — لو فاضل ٣ أسابيع بتبقى خطة مكثفة بتركّز على الـ high-yield والامتحانات التجريبية.</div></details>
-  <details><summary>ليه أثق فيكم؟</summary><div class="a">متثقش. جرّب. إحنا مش بنطلب منك جنيه دلوقتي أصلاً — التسجيل لسه هيفتح، والـ ٥ أسئلة اللي فوق بشرحها الكامل مفتوحة قدامك من غير تسجيل ولا فلوس. دي عيّنة حقيقية من البنك، مش دعاية: الأسئلة مكتوبة على إيد طبيب مصري ممارس، كل سؤال متسند لجايدلاين منشور، والبنك موزون على البلوبرنت الرسمي للامتحان (Medicine 30% · ObGyn 25% · Pediatrics 25% · Surgery 20%). اقرا الشرح واحكم بنفسك — لو مش أحسن من اللي بتذاكر منه دلوقتي، متسجّلش.</div></details>
+  <details><summary>لو امتحاني قرّب جداً؟</summary><div class="a">الخطة بتتحسب على الوقت الفعلي المتاح، لو فاضل ٣ أسابيع بتبقى خطة مكثفة بتركّز على الـ high-yield والامتحانات التجريبية.</div></details>
+  <details><summary>ليه أثق فيكم؟</summary><div class="a">متثقش. جرّب. إحنا مش بنطلب منك جنيه دلوقتي أصلاً، التسجيل لسه هيفتح، والـ ٥ أسئلة اللي فوق بشرحها الكامل مفتوحة قدامك من غير تسجيل ولا فلوس. دي عيّنة حقيقية من البنك، مش دعاية: الأسئلة مكتوبة على إيد طبيب مصري ممارس، كل سؤال متسند لجايدلاين منشور، والبنك موزون على البلوبرنت الرسمي للامتحان (<span class="num">Medicine 30% · ObGyn 25% · Pediatrics 25% · Surgery 20%</span>). اقرا الشرح واحكم بنفسك، لو مش أحسن من اللي بتذاكر منه دلوقتي، متسجّلش.</div></details>
 </section>
 
-<footer>عدّي — منصة تحضير لامتحانات الترخيص الخليجية<br><b>الأسئلة مكتوبة على إيد طبيب مصري ممارس، وفق البلوبرنت والجايدلاينز المنشورة — مش أسئلة مسرّبة.</b></footer>
+<footer>عدّي، منصة تحضير لامتحانات الترخيص الخليجية<br><b>الأسئلة مكتوبة على إيد طبيب مصري ممارس، وفق البلوبرنت والجايدلاينز المنشورة، مش أسئلة مسرّبة.</b></footer>
 </div>
 </main>
 
@@ -368,6 +370,10 @@ footer b{color:var(--dim);}
 /* ===== CONFIG ===== */
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbxFNsqADBfenGY1chQIFwHen1SF7xLdq3XtYDuiyahb6kLsI8ipycUF7ILHj7BHTUrb7g/exec";
 /* ================== */
+function normDigits(s){
+  return (s||"").replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);})
+                .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0);});
+}
 
 /* Self-filter: open the page once with ?me=1 on your own phone/Mac and your visits stop
    being logged forever (stored locally). ?me=0 undoes it. Keeps the owner's own test clicks
@@ -396,28 +402,29 @@ function payClick(src){
 }
 function submitLead(e){
   e.preventDefault();
-  var el=e.target.elements; // .elements, not f.name — on a form, `name` resolves to the form's own attribute
+  var el=e.target.elements; // .elements, not f.name, on a form, `name` resolves to the form's own attribute
   var err=document.getElementById("ferr");
-  // WhatsApp is the ONLY channel the discount can be honoured on later — a mistyped
+  // WhatsApp is the ONLY channel the discount can be honoured on later, a mistyped
   // number is a dead lead and a broken promise. Count real digits, not just format.
-  var digits=(el.whatsapp.value.match(/\d/g)||[]).length;
+  var wa=normDigits(el.whatsapp.value);
+  var digits=(wa.match(/\d/g)||[]).length;
   if(digits<10||digits>15){
-    err.textContent="الرقم ده مش مظبوط — اكتب رقم الواتساب كامل (١١ رقم للمصري، أو بمفتاح الدولة).";
+    err.textContent="الرقم ده مش مظبوط، اكتب رقم الواتساب كامل (١١ رقم للمصري، أو بمفتاح الدولة).";
     err.style.display="block"; el.whatsapp.focus(); return false;
   }
   if(el.specialty.hasAttribute("data-need") && !el.specialty.value.trim()){
-    err.textContent="امتحان التخصص بيختلف من تخصص لتخصص — اكتب تخصصك علشان نعرف نجهزلك أنهي بنك.";
+    err.textContent="امتحان التخصص بيختلف من تخصص لتخصص، اكتب تخصصك علشان نعرف نجهزلك أنهي بنك.";
     err.style.display="block"; el.specialty.focus(); return false;
   }
   err.style.display="none";
-  track("form_submit",{name:el.name.value,whatsapp:el.whatsapp.value,email:el.email.value,exam:el.exam.value,timing:el.timing.value,specialty:el.specialty.value,details:el.details.value});
+  track("form_submit",{name:el.name.value,whatsapp:wa,email:el.email.value,exam:el.exam.value,timing:el.timing.value,specialty:el.specialty.value,details:el.details.value});
   document.getElementById("checkout").style.display="none";
   var d=document.getElementById("done"); d.style.display="block"; d.scrollIntoView({behavior:"smooth"});
   stickyDead=true; document.getElementById("sticky").classList.remove("on");
   return false;
 }
 
-/* sticky CTA — appears after the hero, stands down while the price block is on screen */
+/* sticky CTA, appears after the hero, stands down while the price block is on screen */
 var stickyDead=false;
 function stickyTick(){
   if(stickyDead) return;
@@ -430,28 +437,28 @@ function stickyTick(){
 window.addEventListener("scroll",stickyTick,{passive:true});
 window.addEventListener("resize",stickyTick);
 
-/* ===== Sample MCQs — English, exam-style (audited before launch) ===== */
+/* ===== Sample MCQs, English, exam-style (audited before launch) ===== */
 var QS=[
- {topic:"Cardiology", stem:"A 55-year-old man with type 2 diabetes presents to the ED with 40 minutes of crushing retrosternal chest pain. ECG shows ST-segment elevation in leads V1–V4. Which of the following is the most appropriate next step in management?",
+ {topic:"Cardiology", stem:"A 55-year-old man with type 2 diabetes presents to the ED with 40 minutes of crushing retrosternal chest pain. ECG shows ST-segment elevation in leads V1-V4. Which of the following is the most appropriate next step in management?",
   opts:["Aspirin and primary percutaneous coronary intervention","Thrombolytic therapy without assessing PCI availability","Echocardiography to confirm the diagnosis","CT pulmonary angiography"], ans:0,
-  en:"<b>1. Read the ECG.</b> ST-elevation in V1–V4 localises to the <b>anterior wall</b> (LAD territory).<br><b>2. Put it together.</b> 40 minutes of ischaemic chest pain in a diabetic + that ECG = an acute <b>anterior STEMI</b>. The diagnosis is already made — you don't need another test to confirm it.<br><b>3. Act.</b> In any STEMI, time is muscle. The single step that changes outcome is <b>reperfusion</b>, and <b>primary PCI</b> is superior whenever it can be delivered within 90–120 minutes. Aspirin plus a second antiplatelet go in immediately, in parallel → <b>answer A</b>.<br><b>4. Why not the others.</b> <b>B</b> — thrombolytics aren't wrong in principle, but choosing them <i>without assessing PCI availability</i> is; you only thrombolyse when timely PCI can't be delivered. <b>C</b> — echo delays reperfusion to confirm what the ECG already told you. <b>D</b> — CT-PA is looking for a pulmonary embolism, which isn't this picture.",
-  ar:"<b>١) اقرا الرسم الأول:</b> ST elevation في V1 لـ V4 يعني الجدار الأمامي، أي شريان الـ LAD.<br><b>٢) لمّ الصورة:</b> ألم صدر ٤٠ دقيقة في مريض سكر + الرسم ده = anterior STEMI حاد. التشخيص خلص، مش محتاج تحليل تاني يأكده.<br><b>٣) اتصرّف:</b> في أي STEMI الوقت = عضلة قلب بتموت. الحاجة الوحيدة اللي بتغيّر النتيجة هي إعادة التروية، والقسطرة الأولية أحسن حاجة لو تلحق تعملها في ساعة ونص لساعتين. الأسبرين ومعاه مضاد صفائح تاني بياخدهم فوراً في نفس الوقت ← الإجابة A.<br><b>٤) وليه مش الباقي:</b> B — الذوبان مش غلط في حد ذاته، الغلط إنك تختاره من غير ما تشوف القسطرة متاحة ولا لأ؛ الذوبان بتلجأ له بس لما القسطرة مش هتلحق. C — الإيكو بيأخّر التروية علشان يأكدلك حاجة الرسم قالهالك أصلاً. D — الـ CT ده بيدوّر على جلطة رئوية، ومش دي الصورة اللي قدامك."},
+  en:"<b>1. Read the ECG.</b> ST-elevation in V1-V4 localises to the <b>anterior wall</b> (LAD territory).<br><b>2. Put it together.</b> 40 minutes of ischaemic chest pain in a diabetic + that ECG = an acute <b>anterior STEMI</b>. The diagnosis is already made, you don't need another test to confirm it.<br><b>3. Act.</b> In any STEMI, time is muscle. The single step that changes outcome is <b>reperfusion</b>, and <b>primary PCI</b> is superior whenever it can be delivered within 90-120 minutes. Aspirin plus a second antiplatelet go in immediately, in parallel → <b>answer A</b>.<br><b>4. Why not the others.</b> <b>B</b>, thrombolytics aren't wrong in principle, but choosing them <i>without assessing PCI availability</i> is; you only thrombolyse when timely PCI can't be delivered. <b>C</b>, echo delays reperfusion to confirm what the ECG already told you. <b>D</b>, CT-PA is looking for a pulmonary embolism, which isn't this picture.",
+  ar:"<b>١) اقرا الرسم الأول:</b> ST elevation في V1 لـ V4 يعني الجدار الأمامي، أي شريان الـ LAD.<br><b>٢) لمّ الصورة:</b> ألم صدر ٤٠ دقيقة في مريض سكر + الرسم ده = anterior STEMI حاد. التشخيص خلص، مش محتاج تحليل تاني يأكده.<br><b>٣) اتصرّف:</b> في أي STEMI الوقت = عضلة قلب بتموت. الحاجة الوحيدة اللي بتغيّر النتيجة هي إعادة التروية، والقسطرة الأولية أحسن حاجة لو تلحق تعملها في ساعة ونص لساعتين. الأسبرين ومعاه مضاد صفائح تاني بياخدهم فوراً في نفس الوقت ← الإجابة A.<br><b>٤) وليه مش الباقي:</b> B، الذوبان مش غلط في حد ذاته، الغلط إنك تختاره من غير ما تشوف القسطرة متاحة ولا لأ؛ الذوبان بتلجأ له بس لما القسطرة مش هتلحق. C، الإيكو بيأخّر التروية علشان يأكدلك حاجة الرسم قالهالك أصلاً. D، الـ CT ده بيدوّر على جلطة رئوية، ومش دي الصورة اللي قدامك."},
  {topic:"Cardiology", stem:"A 28-year-old woman presents with sudden palpitations. Heart rate is 180/min, regular, with a narrow QRS complex. BP is 110/70 and she is otherwise asymptomatic. Vagal maneuvers fail. What is the most appropriate next step?",
   opts:["Intravenous adenosine","Immediate synchronized DC cardioversion","Intravenous amiodarone","Oral verapamil"], ans:0,
-  en:"<b>1. Name the rhythm.</b> Rate 180, regular, narrow QRS = a regular narrow-complex tachycardia — in a young patient this is almost always <b>AV-nodal re-entrant SVT</b>.<br><b>2. Ask the decisive question: is she stable?</b> BP 110/70, no chest pain, no failure, no altered consciousness → <b>stable</b>. Stability is what decides drug vs. shock.<br><b>3. Follow the pathway.</b> Vagal maneuvers first (already failed) → next is <b>IV adenosine</b>, which briefly blocks the AV node and breaks the re-entry circuit → <b>answer A</b>.<br><b>4. Why not the others.</b> <b>B</b> — synchronised cardioversion is for the <i>unstable</i> patient (hypotension, ischaemia, heart failure); shocking a stable patient is overtreatment. <b>C</b> — amiodarone isn't first-line for stable SVT. <b>D</b> — oral verapamil is far too slow for an acute episode (IV is the route, and even then it's second-line).",
-  ar:"<b>١) سمّي الإيقاع:</b> نبض ١٨٠، منتظم، وQRS ضيّق = tachycardia منتظمة ضيّقة، وفي بنت صغيرة دي غالباً SVT من الـ AV node.<br><b>٢) اسأل السؤال الفاصل: هي مستقرة ولا لأ؟</b> الضغط ١١٠/٧٠، مفيش ألم صدر ولا هبوط ولا تغيّر في الوعي ← مستقرة. الاستقرار هو اللي بيحدد دوا ولا كهربا.<br><b>٣) امشي على الترتيب:</b> المناورات المبهمية الأول (وفشلت) ← بعدها adenosine وريدي، بيقفل الـ AV node لثانية ويكسر الدايرة ← الإجابة A.<br><b>٤) وليه مش الباقي:</b> B — الكهربا للمريض غير المستقر (ضغط واطي، نقص تروية، هبوط قلب)؛ إنك تصدم واحدة مستقرة ده علاج زيادة. C — الأميودارون مش خط أول في SVT مستقرة. D — الفيراباميل بالفم بطيء جداً على نوبة حادة (الوريد هو الطريق، وبرضه تاني خط)."},
+  en:"<b>1. Name the rhythm.</b> Rate 180, regular, narrow QRS = a regular narrow-complex tachycardia, in a young patient this is almost always <b>AV-nodal re-entrant SVT</b>.<br><b>2. Ask the decisive question: is she stable?</b> BP 110/70, no chest pain, no failure, no altered consciousness → <b>stable</b>. Stability is what decides drug vs. shock.<br><b>3. Follow the pathway.</b> Vagal maneuvers first (already failed) → next is <b>IV adenosine</b>, which briefly blocks the AV node and breaks the re-entry circuit → <b>answer A</b>.<br><b>4. Why not the others.</b> <b>B</b>, synchronised cardioversion is for the <i>unstable</i> patient (hypotension, ischaemia, heart failure); shocking a stable patient is overtreatment. <b>C</b>, amiodarone isn't first-line for stable SVT. <b>D</b>, oral verapamil is far too slow for an acute episode (IV is the route, and even then it's second-line).",
+  ar:"<b>١) سمّي الإيقاع:</b> نبض ١٨٠، منتظم، وQRS ضيّق = tachycardia منتظمة ضيّقة، وفي بنت صغيرة دي غالباً SVT من الـ AV node.<br><b>٢) اسأل السؤال الفاصل: هي مستقرة ولا لأ؟</b> الضغط <span class="num">١١٠/٧٠</span>، مفيش ألم صدر ولا هبوط ولا تغيّر في الوعي ← مستقرة. الاستقرار هو اللي بيحدد دوا ولا كهربا.<br><b>٣) امشي على الترتيب:</b> المناورات المبهمية الأول (وفشلت) ← بعدها adenosine وريدي، بيقفل الـ AV node لثانية ويكسر الدايرة ← الإجابة A.<br><b>٤) وليه مش الباقي:</b> B، الكهربا للمريض غير المستقر (ضغط واطي، نقص تروية، هبوط قلب)؛ إنك تصدم واحدة مستقرة ده علاج زيادة. C، الأميودارون مش خط أول في SVT مستقرة. D، الفيراباميل بالفم بطيء جداً على نوبة حادة (الوريد هو الطريق، وبرضه تاني خط)."},
  {topic:"Pediatrics", stem:"A 3-year-old boy presents with a barking cough and mild inspiratory stridor when agitated. He is alert with no cyanosis and no stridor at rest. What is the most appropriate treatment?",
   opts:["A single dose of oral dexamethasone","Broad-spectrum antibiotics","Nebulized epinephrine and immediate admission","Cool mist at home without medication"], ans:0,
-  en:"<b>1. Recognise the picture.</b> A barking, seal-like cough with inspiratory stridor in a toddler = <b>croup</b> (laryngotracheobronchitis), and it is <b>viral</b>.<br><b>2. Grade the severity.</b> Stridor only when agitated, none at rest, no cyanosis, alert = <b>mild croup</b>. Severity is what selects the treatment.<br><b>3. Treat.</b> Even in mild croup, the evidence-based step is a <b>single dose of oral dexamethasone</b> (0.15–0.6 mg/kg) — it shortens symptoms and reduces return visits, and it benefits every severity grade → <b>answer A</b>.<br><b>4. Why not the others.</b> <b>C</b> — nebulised adrenaline is reserved for <i>moderate/severe</i> croup with stridor <i>at rest</i>; this child doesn't need it or admission. <b>B</b> — croup is viral, so antibiotics treat nothing. <b>D</b> — cool mist has no proven benefit and skips the one treatment that actually works.",
-  ar:"<b>١) اعرف الصورة:</b> كحة نباحية زي نبح الكلب + stridor وقت الشهيق في طفل صغير = كروب، وهو فيروسي.<br><b>٢) قيّم الشدة:</b> stridor بس وقت الهياج، ولا حاجة وهو مرتاح، مفيش ازرقاق، وصاحي ← كروب خفيف. الشدة هي اللي بتختار العلاج.<br><b>٣) عالج:</b> حتى في الكروب الخفيف، اللي مثبت علمياً إنك تدّي جرعة واحدة ديكساميثازون بالفم (0.15–0.6 مجم/كجم) — بتقصّر الأعراض وتقلل الرجوع للطوارئ، وبتفيد في كل درجات الشدة ← الإجابة A.<br><b>٤) وليه مش الباقي:</b> C — الأدرينالين الاستنشاقي للكروب المتوسط/الشديد اللي فيه stridor والطفل مرتاح؛ ده مش محتاجه ولا محتاج حجز. B — كروب فيروسي، فالمضاد الحيوي مش بيعالج حاجة. D — البخار البارد مالوش فايدة مثبتة وبيفوّت العلاج الوحيد اللي بيشتغل."},
+  en:"<b>1. Recognise the picture.</b> A barking, seal-like cough with inspiratory stridor in a toddler = <b>croup</b> (laryngotracheobronchitis), and it is <b>viral</b>.<br><b>2. Grade the severity.</b> Stridor only when agitated, none at rest, no cyanosis, alert = <b>mild croup</b>. Severity is what selects the treatment.<br><b>3. Treat.</b> Even in mild croup, the evidence-based step is a <b>single dose of oral dexamethasone</b> (0.15-0.6 mg/kg), it shortens symptoms and reduces return visits, and it benefits every severity grade → <b>answer A</b>.<br><b>4. Why not the others.</b> <b>C</b>, nebulised adrenaline is reserved for <i>moderate/severe</i> croup with stridor <i>at rest</i>; this child doesn't need it or admission. <b>B</b>, croup is viral, so antibiotics treat nothing. <b>D</b>, cool mist has no proven benefit and skips the one treatment that actually works.",
+  ar:"<b>١) اعرف الصورة:</b> كحة نباحية زي نبح الكلب + stridor وقت الشهيق في طفل صغير = كروب، وهو فيروسي.<br><b>٢) قيّم الشدة:</b> stridor بس وقت الهياج، ولا حاجة وهو مرتاح، مفيش ازرقاق، وصاحي ← كروب خفيف. الشدة هي اللي بتختار العلاج.<br><b>٣) عالج:</b> حتى في الكروب الخفيف، اللي مثبت علمياً إنك تدّي جرعة واحدة ديكساميثازون بالفم (<span class="num">0.15-0.6</span> مجم/كجم)، بتقصّر الأعراض وتقلل الرجوع للطوارئ، وبتفيد في كل درجات الشدة ← الإجابة A.<br><b>٤) وليه مش الباقي:</b> C، الأدرينالين الاستنشاقي للكروب المتوسط/الشديد اللي فيه stridor والطفل مرتاح؛ ده مش محتاجه ولا محتاج حجز. B، كروب فيروسي، فالمضاد الحيوي مش بيعالج حاجة. D، البخار البارد مالوش فايدة مثبتة وبيفوّت العلاج الوحيد اللي بيشتغل."},
  {topic:"Internal Medicine", stem:"A 60-year-old man is newly diagnosed with hypertension (155/95 mmHg on repeated measurements) and type 2 diabetes. Which antihypertensive is the most appropriate first-line agent?",
   opts:["An ACE inhibitor (e.g., ramipril)","A beta blocker (e.g., atenolol)","An alpha blocker (e.g., doxazosin)","A loop diuretic (e.g., furosemide)"], ans:0,
-  en:"<b>1. Frame the patient.</b> This isn't hypertension alone — it's hypertension <b>plus type 2 diabetes</b>. That comorbidity is the whole question.<br><b>2. Understand what you're choosing for.</b> In a diabetic the kidney is already under threat, so you don't just pick whatever lowers BP — you pick the agent that <b>also protects the kidney</b>.<br><b>3. Apply it.</b> An <b>ACE inhibitor</b> (or ARB) lowers intraglomerular pressure and reduces albuminuria, which is exactly why guidelines make it first-line whenever hypertension and diabetes coexist → <b>answer A</b>.<br><b>4. Why not the others.</b> <b>B</b> — beta blockers aren't first-line for uncomplicated hypertension without a compelling cardiac indication. <b>C</b> — alpha blockers are a late add-on, never an initial choice. <b>D</b> — loop diuretics are for fluid overload or advanced CKD; if you wanted a diuretic first-line, it would be a thiazide.",
-  ar:"<b>١) شوف المريض:</b> ده مش ضغط لوحده — ده ضغط + سكري نوع ٢. الحاجة الزيادة دي هي السؤال كله.<br><b>٢) افهم انت بتختار على أساس إيه:</b> في مريض السكر الكلى أصلاً مهددة، فمش هتاخد أي دوا بينزّل الضغط وخلاص — هتاخد الدوا اللي بيحمي الكلى كمان.<br><b>٣) طبّق:</b> الـ ACE inhibitor (أو ARB) بيقلل الضغط جوه الكبيبة ويقلل الزلال، وعلشان كده بالظبط الجايدلاينز بتخليه خط أول طول ما في ضغط وسكري مع بعض ← الإجابة A.<br><b>٤) وليه مش الباقي:</b> B — البيتا بلوكر مش خط أول في ضغط بسيط من غير سبب قلبي مقنع. C — الألفا بلوكر دوا بيتضاف متأخر، عمره ما يبقى اختيار أول. D — الـ loop diuretic للاحتقان أو الفشل الكلوي المتقدم؛ ولو عايز مدر خط أول، يبقى الثيازيد."},
+  en:"<b>1. Frame the patient.</b> This isn't hypertension alone, it's hypertension <b>plus type 2 diabetes</b>. That comorbidity is the whole question.<br><b>2. Understand what you're choosing for.</b> In a diabetic the kidney is already under threat, so you don't just pick whatever lowers BP, you pick the agent that <b>also protects the kidney</b>.<br><b>3. Apply it.</b> An <b>ACE inhibitor</b> (or ARB) lowers intraglomerular pressure and reduces albuminuria, which is exactly why guidelines make it first-line whenever hypertension and diabetes coexist → <b>answer A</b>.<br><b>4. Why not the others.</b> <b>B</b>, beta blockers aren't first-line for uncomplicated hypertension without a compelling cardiac indication. <b>C</b>, alpha blockers are a late add-on, never an initial choice. <b>D</b>, loop diuretics are for fluid overload or advanced CKD; if you wanted a diuretic first-line, it would be a thiazide.",
+  ar:"<b>١) شوف المريض:</b> ده مش ضغط لوحده، ده ضغط + سكري نوع ٢. الحاجة الزيادة دي هي السؤال كله.<br><b>٢) افهم انت بتختار على أساس إيه:</b> في مريض السكر الكلى أصلاً مهددة، فمش هتاخد أي دوا بينزّل الضغط وخلاص، هتاخد الدوا اللي بيحمي الكلى كمان.<br><b>٣) طبّق:</b> الـ ACE inhibitor (أو ARB) بيقلل الضغط جوه الكبيبة ويقلل الزلال، وعلشان كده بالظبط الجايدلاينز بتخليه خط أول طول ما في ضغط وسكري مع بعض ← الإجابة A.<br><b>٤) وليه مش الباقي:</b> B، البيتا بلوكر مش خط أول في ضغط بسيط من غير سبب قلبي مقنع. C، الألفا بلوكر دوا بيتضاف متأخر، عمره ما يبقى اختيار أول. D، الـ loop diuretic للاحتقان أو الفشل الكلوي المتقدم؛ ولو عايز مدر خط أول، يبقى الثيازيد."},
  {topic:"Internal Medicine", stem:"A 22-year-old man with asthma uses his SABA inhaler four times per week for symptoms and wakes at night with symptoms three times per month. What is the most appropriate next step?",
   opts:["Add a daily low-dose inhaled corticosteroid","Increase the SABA dose only","A one-week course of oral corticosteroids","Add a LABA without an inhaled corticosteroid"], ans:0,
-  en:"<b>1. Assess control, not just symptoms.</b> Daytime reliever use 4×/week (>2×/week) plus night waking 3×/month — by definition this asthma is <b>not controlled</b> on a reliever alone.<br><b>2. Know the rule.</b> When a patient is uncontrolled, you <b>step up controller therapy</b>. The reliever treats the attack; it does nothing to the disease.<br><b>3. Pick the controller.</b> The first controller is a <b>daily low-dose inhaled corticosteroid</b>, because it treats the underlying airway inflammation that's driving the symptoms → <b>answer A</b>.<br><b>4. Why not the others.</b> <b>B</b> — more SABA relieves symptoms while the inflammation progresses; this is the classic trap. <b>C</b> — a week of oral steroids is for an acute exacerbation, not maintenance. <b>D</b> — LABA monotherapy is <i>contraindicated</i> in asthma: without an ICS it increases asthma mortality.",
-  ar:"<b>١) قيّم التحكم مش الأعراض بس:</b> بياخد البخاخة الموسّعة ٤ مرات في الأسبوع (يعني أكتر من مرتين) + بيصحى بالليل ٣ مرات في الشهر — بالتعريف ده مش متحكم فيه على الموسّع لوحده.<br><b>٢) اعرف القاعدة:</b> لما المريض مش متحكم فيه، بتعلّي العلاج الوقائي. الموسّع بيفك النوبة، لكنه مش بيعمل حاجة للمرض نفسه.<br><b>٣) اختار الوقائي:</b> أول وقائي هو كورتيزون استنشاقي يومي جرعة صغيرة، لأنه بيعالج الالتهاب في مجرى الهوا اللي هو سبب الأعراض ← الإجابة A.<br><b>٤) وليه مش الباقي:</b> B — بخاخة موسّعة زيادة بتريّح الأعراض والالتهاب ماشي جاي؛ دي الغلطة الكلاسيكية. C — كورتيزون بالفم أسبوع ده لنوبة حادة، مش علاج مستمر. D — الـ LABA لوحده ممنوع في الأزمة: من غير كورتيزون استنشاقي بيزوّد الوفيات."}
+  en:"<b>1. Assess control, not just symptoms.</b> Daytime reliever use 4×/week (>2×/week) plus night waking 3×/month, by definition this asthma is <b>not controlled</b> on a reliever alone.<br><b>2. Know the rule.</b> When a patient is uncontrolled, you <b>step up controller therapy</b>. The reliever treats the attack; it does nothing to the disease.<br><b>3. Pick the controller.</b> The first controller is a <b>daily low-dose inhaled corticosteroid</b>, because it treats the underlying airway inflammation that's driving the symptoms → <b>answer A</b>.<br><b>4. Why not the others.</b> <b>B</b>, more SABA relieves symptoms while the inflammation progresses; this is the classic trap. <b>C</b>, a week of oral steroids is for an acute exacerbation, not maintenance. <b>D</b>, LABA monotherapy is <i>contraindicated</i> in asthma: without an ICS it increases asthma mortality.",
+  ar:"<b>١) قيّم التحكم مش الأعراض بس:</b> بياخد البخاخة الموسّعة ٤ مرات في الأسبوع (يعني أكتر من مرتين) + بيصحى بالليل ٣ مرات في الشهر، بالتعريف ده مش متحكم فيه على الموسّع لوحده.<br><b>٢) اعرف القاعدة:</b> لما المريض مش متحكم فيه، بتعلّي العلاج الوقائي. الموسّع بيفك النوبة، لكنه مش بيعمل حاجة للمرض نفسه.<br><b>٣) اختار الوقائي:</b> أول وقائي هو كورتيزون استنشاقي يومي جرعة صغيرة، لأنه بيعالج الالتهاب في مجرى الهوا اللي هو سبب الأعراض ← الإجابة A.<br><b>٤) وليه مش الباقي:</b> B، بخاخة موسّعة زيادة بتريّح الأعراض والالتهاب ماشي جاي؛ دي الغلطة الكلاسيكية. C، كورتيزون بالفم أسبوع ده لنوبة حادة، مش علاج مستمر. D، الـ LABA لوحده ممنوع في الأزمة: من غير كورتيزون استنشاقي بيزوّد الوفيات."}
 ];
 var host=document.getElementById("qs");
 QS.forEach(function(q,qi){
@@ -472,7 +479,7 @@ function answer(qi,oi,btn){
   track("sample_answer",{q:qi+1,correct:oi===q.ans?1:0});
 }
 function toggleAr(btn){ btn.nextElementSibling.classList.toggle("show"); }
-/* SLE is a DIFFERENT exam per specialty (36 of them in Medicine alone) — so on SLE the
+/* SLE is a DIFFERENT exam per specialty (36 of them in Medicine alone), so on SLE the
    specialty field stops being nice-to-have market intel and becomes the field that decides
    which bank this lead is even for. Required there, optional everywhere else. */
 function examChanged(sel){
@@ -480,11 +487,11 @@ function examChanged(sel){
   var sp=document.getElementById("specialty"), note=document.getElementById("specnote");
   document.getElementById("details").style.display = v==="unsure" ? "block" : "none";
   if(v==="SLE"){
-    // NOT native `required` — that makes the browser block submit with its own generic
+    // NOT native `required`, that makes the browser block submit with its own generic
     // bubble, which pre-empts the submit handler and kills the explanation below.
     sp.setAttribute("data-need","1");
     sp.placeholder="تخصصك (إجباري)";
-    note.textContent="امتحان التخصص مش امتحان واحد — كل تخصص ليه امتحانه وبلوبرنته. محتاجين نعرف تخصصك علشان نعرف نجهّزلك أنهي بنك.";
+    note.textContent="امتحان التخصص مش امتحان واحد، كل تخصص ليه امتحانه وبلوبرنته. محتاجين نعرف تخصصك علشان نعرف نجهّزلك أنهي بنك.";
     note.style.display="block";
   } else {
     sp.removeAttribute("data-need");

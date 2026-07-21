@@ -212,9 +212,10 @@ footer b{color:var(--dim);}
   <div class="kicker">لامتحان الهيئة السعودية للتخصصات الصحية · SCFHS</div>
   <h1>بينك وبين شغلك في السعودية…<br><span class="hl">امتحان واحد.</span></h1>
   <p class="sub">امتحان بالإنجليزي، ٢٠٠ سؤال في ٤ ساعات. اللي بيعدّيه من أول مرة مش أشطر منك، <b>هو بس ذاكر بنظام.</b> عدّي بيديك النظام ده: بنك أسئلة بشرح يفهّمك فعلاً، وخطة يوم بيوم محسوبة على تاريخ امتحانك.</p>
+  <div class="dealbadge"><s>٩٠٠</s><b>٦٧٥ <small>جنيه</small></b><span>خصم ٢٥٪ · التسجيل بيفتح قريب</span></div>
   <div class="ctarow">
-    <button class="btn btn-em" onclick="goDemo()">جرّب أسئلة حقيقية من البنك</button>
-    <button class="btn btn-ghost" onclick="goPrice('hero')">التفاصيل والسعر</button>
+    <button class="btn btn-em" onclick="goPrice('hero')">احجز مكانك بخصم ٢٥٪</button>
+    <button class="btn btn-ghost" onclick="goDemo()">جرّب أسئلة حقيقية من البنك</button>
   </div>
   <div class="proof">
     <div><span class="pk">✓</span><span>الأسئلة <b>مكتوبة على إيد طبيب مصري أخصائي</b>، مش مترجمة ولا منقولة من بنك أجنبي</span></div>
@@ -266,7 +267,8 @@ footer b{color:var(--dim);}
       <div class="qopt"><span class="k">C</span> Manual removal of the placenta</div>
       <div class="qopt"><span class="k">D</span> Transfuse 2 units of packed red cells and observe</div>
     </div>
-    <div class="exp" style="display:block;">
+    <button class="arbtn" style="margin-top:12px;" onclick="track('showcase_open');this.style.display='none';document.getElementById('showx').style.display='block';">ورّيني الشرح الكامل</button>
+    <div class="exp" id="showx">
       <div class="en en-x"><b>1. Find the cause, not just the bleed.</b> &gt;500 mL after a vaginal delivery = primary postpartum haemorrhage. Run the 4 Ts: a <b>soft, boggy uterus</b> means it isn't contracting → <b>uterine atony</b>, the cause in ~70-80% of cases. "Placenta delivered complete" is the stem deliberately ruling out retained tissue.<br><b>2. Treat that cause first.</b> Atony is reversed by making the uterus contract, <b>uterine massage + IV oxytocin</b>, running alongside resuscitation → <b>answer B</b>. <b>A</b> is the last resort after medical and conservative surgical steps fail. <b>C</b> treats a retained placenta you were just told isn't there. <b>D</b> supports the patient while she keeps bleeding, you never observe an active PPH.</div>
       <button class="arbtn" onclick="toggleAr(this)">اشرحهالي بالعربي</button>
       <div class="ar-x"><b>١) دوّر على السبب، مش على النزيف بس:</b> أكتر من ٥٠٠ مل بعد ولادة طبيعية = نزيف ما بعد الولادة الأولي. امشي على الـ 4 Ts: <b>رحم رخو ومترهل</b> يعني مش بينقبض ← <b>ارتخاء الرحم (atony)</b>، وده سبب ٧٠-٨٠٪ من الحالات. وجملة «المشيمة نزلت كاملة» دي السؤال بيقفّل بيها احتمال بقايا المشيمة بنفسه.<br><b>٢) عالج السبب ده الأول:</b> الارتخاء بيتظبط لما تخلي الرحم ينقبض ← <b>تدليك الرحم + أوكسيتوسين وريدي</b>، وفي نفس الوقت بتعوّض المريضة ← <b>الإجابة B</b>. <b>A</b> ده آخر حل بعد ما العلاج الدوائي والجراحي المحافظ يفشل. <b>C</b> بتعالج بقايا مشيمة السؤال قاللك إنها مش موجودة. <b>D</b> بتسند المريضة وهي بتنزف، عمرك ما «بتراقب» نزيف نشط.</div>
@@ -530,6 +532,28 @@ document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
 
 stickyTick();
 track("page_view",{});
+
+/* Scroll-depth + dwell. Days 1-2 logged 300+ page_views and almost nothing else, with no
+   way to tell "bounced at the hero" from "read everything and left". depth fires once per
+   threshold (q column = 25/50/75/100); time_on_page fires once at exit (q column = whole
+   seconds), on the first pagehide/hidden since FB's in-app browser rarely fires both. */
+var depthSent={};
+function depthTick(){
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  if(max<=0) return;
+  var pct=Math.round((window.scrollY/max)*100);
+  [25,50,75,100].forEach(function(th){
+    if(pct>=th && !depthSent[th]){ depthSent[th]=1; track("scroll_depth",{q:th}); }
+  });
+}
+window.addEventListener("scroll",depthTick,{passive:true});
+var t0=Date.now(), dwellSent=false;
+function sendDwell(){
+  if(dwellSent) return; dwellSent=true;
+  track("time_on_page",{q:Math.round((Date.now()-t0)/1000)});
+}
+window.addEventListener("pagehide",sendDwell);
+document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") sendDwell(); });
 </script>
 </body>
 </html>

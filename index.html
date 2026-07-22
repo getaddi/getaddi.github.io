@@ -211,16 +211,36 @@ footer b{color:var(--dim);}
 <div class="hero">
   <div class="kicker">لامتحان الهيئة السعودية للتخصصات الصحية · SCFHS</div>
   <h1>بينك وبين شغلك في السعودية…<br><span class="hl">امتحان واحد.</span></h1>
-  <p class="sub">امتحان بالإنجليزي، ٢٠٠ سؤال في ٤ ساعات. اللي بيعدّيه من أول مرة مش أشطر منك، <b>هو بس ذاكر بنظام.</b> عدّي بيديك النظام ده: بنك أسئلة بشرح يفهّمك فعلاً، وخطة يوم بيوم محسوبة على تاريخ امتحانك.</p>
-  <div class="dealbadge"><s>٩٠٠</s><b>٦٧٥ <small>جنيه</small></b><span>خصم ٢٥٪ · التسجيل بيفتح قريب</span></div>
-  <div class="ctarow">
-    <button class="btn btn-em" onclick="goPrice('hero')">احجز مكانك بخصم ٢٥٪</button>
-    <button class="btn btn-ghost" onclick="goDemo()">جرّب أسئلة حقيقية من البنك</button>
+  <p class="sub">جاوب سؤال حقيقي من الامتحان دلوقتي، وشوف الشرح اللي بيخليك <b>فاهم مش حافظ.</b> 👇</p>
+
+  <!-- interactive proof on the first screen: this is exactly what the ad promised («جرّب عيّنة أسئلة مجاناً») -->
+  <div class="mock q-card" id="heroq" style="margin-top:22px;">
+    <div class="mhead"><span class="dot">● عدّي · Question Bank</span><span class="en qidx">Cardiology</span></div>
+    <div class="en qstem">A 55-year-old man with type 2 diabetes presents to the ED with 40 minutes of crushing retrosternal chest pain. ECG shows ST-segment elevation in leads V1-V4. Which of the following is the most appropriate next step in management?</div>
+    <div class="en" style="margin-top:10px;">
+      <button class="qopt" onclick="heroAnswer(this,false)"><span class="k">A</span> Thrombolytic therapy without assessing PCI availability</button>
+      <button class="qopt" onclick="heroAnswer(this,false)"><span class="k">B</span> Echocardiography to confirm the diagnosis</button>
+      <button class="qopt" onclick="heroAnswer(this,true)"><span class="k">C</span> Aspirin and primary percutaneous coronary intervention</button>
+      <button class="qopt" onclick="heroAnswer(this,false)"><span class="k">D</span> CT pulmonary angiography</button>
+    </div>
+    <div class="exp">
+      <div class="en en-x"><b>1. Read the ECG.</b> ST-elevation in V1-V4 localises to the <b>anterior wall</b> (LAD territory).<br><b>2. Put it together.</b> 40 minutes of ischaemic chest pain in a diabetic + that ECG = an acute <b>anterior STEMI</b>. The diagnosis is already made, you don't need another test to confirm it.<br><b>3. Act.</b> In any STEMI, time is muscle. The single step that changes outcome is <b>reperfusion</b>, and <b>primary PCI</b> is superior whenever it can be delivered within 90-120 minutes. Aspirin plus a second antiplatelet go in immediately, in parallel → <b>answer C</b>.<br><b>4. Why not the others.</b> <b>A</b>, thrombolytics aren't wrong in principle, but choosing them <i>without assessing PCI availability</i> is; you only thrombolyse when timely PCI can't be delivered. <b>B</b>, echo delays reperfusion to confirm what the ECG already told you. <b>D</b>, CT-PA is looking for a pulmonary embolism, which isn't this picture.</div>
+      <button class="arbtn" onclick="toggleAr(this)">اشرحهالي بالعربي</button>
+      <div class="ar-x"><b>١) اقرا الرسم الأول:</b> ST elevation في V1 لـ V4 يعني الجدار الأمامي، أي شريان الـ LAD.<br><b>٢) لمّ الصورة:</b> ألم صدر ٤٠ دقيقة في مريض سكر + الرسم ده = anterior STEMI حاد. التشخيص خلص، مش محتاج تحليل تاني يأكده.<br><b>٣) اتصرّف:</b> في أي STEMI الوقت = عضلة قلب بتموت. الحاجة الوحيدة اللي بتغيّر النتيجة هي إعادة التروية، والقسطرة الأولية أحسن حاجة لو تلحق تعملها في ساعة ونص لساعتين. الأسبرين ومعاه مضاد صفائح تاني بياخدهم فوراً في نفس الوقت ← الإجابة C.<br><b>٤) وليه مش الباقي:</b> A، الذوبان مش غلط في حد ذاته، الغلط إنك تختاره من غير ما تشوف القسطرة متاحة ولا لأ؛ الذوبان بتلجأ له بس لما القسطرة مش هتلحق. B، الإيكو بيأخّر التروية علشان يأكدلك حاجة الرسم قالهالك أصلاً. D، الـ CT ده بيدوّر على جلطة رئوية، ومش دي الصورة اللي قدامك.</div>
+    </div>
   </div>
+
+  <!-- price is introduced only AFTER the doctor has felt the product, not before -->
+  <div class="postcta" id="heronudge" style="display:none;margin-top:18px;">
+    <div class="pq">ده سؤال واحد من <span>٥ مجانية</span>. البنك كله بالمستوى ده، بشرح لكل إجابة وخطة يوم بيوم محسوبة على تاريخ امتحانك.</div>
+    <button class="btn btn-em" style="width:100%;" onclick="payClick('hero')">احجز مكانك بخصم ٢٥٪ · ٦٧٥ بدل ٩٠٠</button>
+    <button class="btn btn-ghost" style="width:100%;margin-top:10px;" onclick="goDemo()">كمّل باقي الأسئلة المجانية</button>
+  </div>
+
   <div class="proof">
     <div><span class="pk">✓</span><span>الأسئلة <b>مكتوبة على إيد طبيب مصري أخصائي</b>، مش مترجمة ولا منقولة من بنك أجنبي</span></div>
     <div><span class="pk">✓</span><span>كل سؤال <b>متسند لجايدلاين منشور</b>، والبنك موزون على البلوبرنت الرسمي للامتحان</span></div>
-    <div><span class="pk">✓</span><span>مش لازم تصدّقنا، <b>جرّب ٥ أسئلة كاملة بشرحها مجاناً</b> تحت، وقيّم بنفسك</span></div>
+    <div><span class="pk">✓</span><span>مش لازم تصدّقنا، <b>جرّب ٥ أسئلة كاملة بشرحها مجاناً</b>، وقيّم بنفسك</span></div>
   </div>
 </div>
 
@@ -294,9 +314,9 @@ footer b{color:var(--dim);}
 <!-- DEMO -->
 <section class="rv" id="demo">
   <div class="shead">
-    <div class="tag">جرّب بنفسك</div>
-    <h2>٥ أسئلة حقيقية من البنك.</h2>
-    <p>بنمط الامتحان: إنجليزي، اختيار واحد صح. جاوب وشوف الشرح، وجرّب زرار «اشرحهالي بالعربي».</p>
+    <div class="tag">كمّل التجربة</div>
+    <h2>كمان ٤ أسئلة من البنك.</h2>
+    <p>نفس المستوى، بنمط الامتحان: إنجليزي، اختيار واحد صح. جاوب وشوف الشرح، وجرّب زرار «اشرحهالي بالعربي».</p>
   </div>
   <div id="qs"></div>
   <div class="postcta">
@@ -488,8 +508,9 @@ var QS=[
 ];
 var host=document.getElementById("qs");
 QS.forEach(function(q,qi){
+  if(qi===0) return; /* Q1 (STEMI) now lives interactive in the hero, so the demo shows the other 4 */
   var d=document.createElement("div"); d.className="mock q-card"; d.style.marginBottom="18px";
-  var h='<div class="mhead"><span class="dot">● Question '+(qi+1)+' of '+QS.length+'</span><span class="en qidx">'+q.topic+'</span></div>';
+  var h='<div class="mhead"><span class="dot">● Question '+qi+' of '+(QS.length-1)+'</span><span class="en qidx">'+q.topic+'</span></div>';
   h+='<div class="en qstem">'+q.stem+'</div><div class="en" style="margin-top:10px;">';
   q.opts.forEach(function(o,oi){ h+='<button class="qopt" onclick="answer('+qi+','+oi+',this)"><span class="k">'+["A","B","C","D"][oi]+'</span> '+o+'</button>'; });
   h+='</div><div class="exp"><div class="en en-x">'+q.en+'</div><button class="arbtn" onclick="toggleAr(this)">اشرحهالي بالعربي</button><div class="ar-x">'+q.ar+'</div></div>';
@@ -503,6 +524,15 @@ function answer(qi,oi,btn){
   opts[q.ans].classList.add("correct");
   if(oi!==q.ans) btn.classList.add("wrong");
   track("sample_answer",{q:qi+1,correct:oi===q.ans?1:0});
+}
+function heroAnswer(el, correct){
+  var card=document.getElementById("heroq");
+  if(card.classList.contains("answered")) return;
+  card.classList.add("answered");
+  card.querySelectorAll(".qopt")[2].classList.add("correct"); // C is correct
+  if(!correct) el.classList.add("wrong");
+  document.getElementById("heronudge").style.display="block";
+  track("sample_answer",{q:1,correct:correct?1:0});
 }
 function toggleAr(btn){ btn.nextElementSibling.classList.toggle("show"); }
 /* SLE is a DIFFERENT exam per specialty (36 of them in Medicine alone), so on SLE the
